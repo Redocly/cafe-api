@@ -1,5 +1,6 @@
 extends:
   - recommended
+  - diff-recommended
 apis:
   cafe-api:
     root: "./openapi/cafe.yaml"
