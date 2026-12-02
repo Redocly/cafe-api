@@ -6,7 +6,7 @@
   "scripts": {
     "preview": "npx @redocly/cli@latest preview",
     "lint": "npx @redocly/cli@latest lint",
-    "diff": "npx @redocly/cli@latest diff origin/main:openapi/cafe.yaml openapi/cafe.yaml --fail-on=none --check-version"
+    "diff:api": "npx @redocly/cli@latest diff origin/main:openapi/cafe.yaml openapi/cafe.yaml --fail-on=none --check-version"
   },
   "repository": {
     "type": "git",
