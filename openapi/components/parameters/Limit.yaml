@@ -3,11 +3,11 @@ description: |
   Specify the number of results per page.
   If there is more data, use in combination with `after` to page through all results.
 in: query
-required: false
+required: true
 schema:
   type: integer
   minimum: 1
-  maximum: 100
+  maximum: 50
   default: 10
 examples:
   DefaultPageSize:

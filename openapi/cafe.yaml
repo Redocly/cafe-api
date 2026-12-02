@@ -37,8 +37,6 @@ paths:
     $ref: paths/orders_{orderId}.yaml
   /order-items:
     $ref: paths/order-items.yaml
-  /revenue:
-    $ref: paths/revenue.yaml
   /oauth2/register:
     $ref: paths/oauth2_register.yaml
   /oauth2/register/{clientId}:
