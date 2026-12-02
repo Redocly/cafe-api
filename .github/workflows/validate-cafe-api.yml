@@ -20,3 +20,26 @@ jobs:
 
       - name: Lint API
         run: npx @redocly/cli@latest lint --format=github-actions
+
+  breaking-changes:
+    name: Redocly diff
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          # `redocly diff` reads the base description from Git history.
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Check for breaking changes
+        run: >
+          npx @redocly/cli@latest diff
+          origin/${{ github.base_ref }}:openapi/cafe.yaml
+          openapi/cafe.yaml
+          --format=github-actions
