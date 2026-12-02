@@ -2,7 +2,8 @@ name: Validate Redocly Cafe API
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    # `labeled` and `unlabeled` rerun the diff when `skip-version-check` changes.
+    types: [opened, reopened, synchronize, labeled, unlabeled]
 
 jobs:
   lint:
@@ -38,6 +39,7 @@ jobs:
           node-version: 24
 
       # Changes are allowed when `info.version` has the bump they require.
+      # The `skip-version-check` label on the pull request allows them without a bump.
       - name: Check API changes against version
         run: >
           npx @redocly/cli@latest diff
@@ -45,4 +47,4 @@ jobs:
           openapi/cafe.yaml
           --format=github-actions
           --fail-on=none
-          --check-version
+          ${{ !contains(github.event.pull_request.labels.*.name, 'skip-version-check') && '--check-version' || '' }}
