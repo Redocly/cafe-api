@@ -41,10 +41,5 @@ jobs:
       # Changes are allowed when `info.version` has the bump they require.
       # The `skip-version-check` label on the pull request allows them without a bump.
       - name: Check API changes against version
-        run: >
-          npx @redocly/cli@latest diff
-          origin/${{ github.base_ref }}:openapi/cafe.yaml
-          openapi/cafe.yaml
-          --format=github-actions
-          --fail-on=none
-          ${{ !contains(github.event.pull_request.labels.*.name, 'skip-version-check') && '--check-version' || '' }}
+        continue-on-error: ${{ contains(github.event.pull_request.labels.*.name, 'skip-version-check') }}
+        run: npx @redocly/cli@latest diff origin/${{ github.base_ref }}:openapi/cafe.yaml openapi/cafe.yaml --format=github-actions --fail-on=none --check-version
