@@ -21,7 +21,7 @@ jobs:
       - name: Lint API
         run: npx @redocly/cli@latest lint --format=github-actions
 
-  breaking-changes:
+  diff:
     name: Redocly diff
     runs-on: ubuntu-latest
 
@@ -37,9 +37,12 @@ jobs:
         with:
           node-version: 24
 
-      - name: Check for breaking changes
+      # Changes are allowed when `info.version` has the bump they require.
+      - name: Check API changes against version
         run: >
           npx @redocly/cli@latest diff
           origin/${{ github.base_ref }}:openapi/cafe.yaml
           openapi/cafe.yaml
           --format=github-actions
+          --fail-on=none
+          --check-version
