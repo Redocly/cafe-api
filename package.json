@@ -5,7 +5,8 @@
   "description": "This is an example API that showcases the [OpenAPI 3.2 specification](https://spec.openapis.org/oas/v3.2.0.html). It also describes a real API server hosted at https://api.cafe.redocly.com.",
   "scripts": {
     "preview": "npx @redocly/cli@latest preview",
-    "lint": "npx @redocly/cli@latest lint"
+    "lint": "npx @redocly/cli@latest lint",
+    "diff:api": "npx @redocly/cli@latest diff origin/main:openapi/cafe.yaml openapi/cafe.yaml --fail-on=none --check-version"
   },
   "repository": {
     "type": "git",
