@@ -23,6 +23,7 @@ jobs:
 
   diff:
     name: Redocly diff
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-version-check') }}
     runs-on: ubuntu-latest
 
     steps:
@@ -37,7 +38,5 @@ jobs:
         with:
           node-version: 24
 
-      # The `skip-version-check` label lets the job pass without a version bump.
       - name: Check API changes against version
-        continue-on-error: ${{ contains(github.event.pull_request.labels.*.name, 'skip-version-check') }}
         run: npx @redocly/cli@latest diff HEAD^1:openapi/cafe.yaml openapi/cafe.yaml --format=github-actions --fail-on=none --check-version
