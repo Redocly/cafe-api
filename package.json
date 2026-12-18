@@ -29,7 +29,7 @@
     "@types/react": "^19.2.15"
   },
   "dependencies": {
-    "@redocly/framework": "0.140.0-next.10",
-    "@redocly/theme": "0.72.0-next.6"
+    "@redocly/framework": "1.0.1",
+    "@redocly/theme": "0.73.1"
   }
 }
