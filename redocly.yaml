@@ -48,6 +48,10 @@ logo:
   srcSet: "./images/cafe-logo-black.svg light, ./images/cafe-logo-white.svg dark"
   altText: Cafe API logo        
 
+mcp:
+  apiCalls:
+    hide: false
+
 navbar:
   items:
     - label: View on GitHub
